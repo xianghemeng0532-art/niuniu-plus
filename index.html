@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>妞妞的放学后时间计划</title>
+    <style>
+      :root {
+        --bg: #f5f5f7;
+        --paper: rgba(255, 255, 255, 0.86);
+        --ink: #1d1d1f;
+        --muted: #6e6e73;
+        --line: rgba(60, 60, 67, 0.12);
+        --blue: #007aff;
+        --green: #34c759;
+        --yellow: #ffcc00;
+        --pink: #ff375f;
+        --purple: #5856d6;
+        --orange: #ff9500;
+        --shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(180deg, #ffffff 0%, #f5f5f7 52%, #eef2f7 100%);
+        color: var(--ink);
+        font-family:
+          ui-rounded, "SF Pro Rounded", "Nunito", "PingFang SC", system-ui, -apple-system,
+          BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      .phone {
+        width: min(420px, calc(100vw - 20px));
+        height: min(880px, calc(100vh - 20px));
+        min-height: 720px;
+        overflow: hidden;
+        border: 10px solid #111113;
+        border-radius: 42px;
+        background:
+          radial-gradient(circle at 18% 6%, rgba(0, 122, 255, 0.08), transparent 22%),
+          radial-gradient(circle at 86% 18%, rgba(255, 204, 0, 0.12), transparent 20%),
+          var(--bg);
+        box-shadow: var(--shadow);
+      }
+
+      .app {
+        height: 100%;
+        overflow-y: auto;
+        padding: 22px 18px 98px;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: 29px;
+        line-height: 1.05;
+        letter-spacing: 0;
+        font-weight: 800;
+      }
+
+      h2 {
+        font-size: 20px;
+        font-weight: 760;
+      }
+
+      h3 {
+        font-size: 15px;
+        font-weight: 730;
+      }
+
+      .muted {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.45;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+
+      .eyebrow {
+        margin-bottom: 5px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 650;
+      }
+
+      .badge {
+        width: 54px;
+        height: 54px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(255, 204, 0, 0.22);
+        border-radius: 17px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0.18)),
+          rgba(255, 204, 0, 0.2);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+        color: var(--orange);
+        font-size: 24px;
+        font-weight: 800;
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: var(--paper);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.045);
+        backdrop-filter: blur(18px);
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 16px;
+        margin-bottom: 14px;
+        background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(241, 248, 255, 0.9)),
+          var(--paper);
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 116px 1fr;
+        gap: 14px;
+        align-items: center;
+      }
+
+      .planet {
+        width: 112px;
+        height: 112px;
+        display: grid;
+        place-items: center;
+        border-radius: 34px;
+        background:
+          linear-gradient(145deg, rgba(0, 122, 255, 0.92), rgba(88, 86, 214, 0.88));
+        color: #fff;
+        text-align: center;
+        box-shadow: 0 14px 28px rgba(0, 122, 255, 0.16);
+      }
+
+      .planet strong {
+        display: block;
+        font-size: 30px;
+        line-height: 1;
+      }
+
+      .planet span {
+        font-size: 12px;
+        font-weight: 760;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: 10px;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        min-height: 28px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(0, 122, 255, 0.1);
+        color: var(--blue);
+        font-size: 12px;
+        font-weight: 720;
+      }
+
+      .subject-strip {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 7px;
+        margin-top: 12px;
+      }
+
+      .subject {
+        min-height: 44px;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.72);
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 760;
+        box-shadow: inset 0 0 0 1px var(--line);
+      }
+
+      .task-main {
+        display: grid;
+        gap: 4px;
+      }
+
+      .subject-tag {
+        width: fit-content;
+        min-height: 22px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: rgba(0, 122, 255, 0.1);
+        color: var(--blue);
+        font-size: 11px;
+        font-weight: 760;
+      }
+
+      .controls {
+        display: grid;
+        grid-template-columns: 40px 1fr 40px;
+        gap: 8px;
+        align-items: center;
+        margin: 12px 0;
+      }
+
+      .icon-btn {
+        height: 40px;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.84);
+        color: var(--blue);
+        cursor: pointer;
+        font-size: 22px;
+        font-weight: 760;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+      }
+
+      .day-select {
+        height: 42px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--paper);
+        color: var(--ink);
+        text-align: center;
+        font-weight: 720;
+      }
+
+      .date-strip {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 2px 0 12px;
+        margin: -2px 0 2px;
+        scroll-snap-type: x mandatory;
+      }
+
+      .date-pill {
+        flex: 0 0 74px;
+        min-height: 58px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.82);
+        color: var(--ink);
+        cursor: pointer;
+        scroll-snap-align: center;
+        text-align: center;
+      }
+
+      .date-pill strong {
+        display: block;
+        margin-bottom: 2px;
+        font-size: 16px;
+      }
+
+      .date-pill span {
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .date-pill.active {
+        border-color: rgba(0, 122, 255, 0.24);
+        background: var(--blue);
+        color: #fff;
+      }
+
+      .date-pill.active span {
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .progress-card {
+        padding: 14px;
+        margin-bottom: 14px;
+      }
+
+      .progress-top {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 9px;
+        font-size: 13px;
+        font-weight: 720;
+      }
+
+      .bar {
+        height: 12px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(60, 60, 67, 0.1);
+      }
+
+      .bar span {
+        display: block;
+        width: var(--w);
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--green), var(--blue));
+      }
+
+      .section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 18px 0 10px;
+      }
+
+      .timeline {
+        display: grid;
+        gap: 10px;
+      }
+
+      .task {
+        display: grid;
+        grid-template-columns: 62px 1fr 36px;
+        gap: 10px;
+        align-items: center;
+        padding: 12px;
+        cursor: pointer;
+      }
+
+      .time {
+        color: var(--blue);
+        font-size: 13px;
+        font-weight: 760;
+      }
+
+      .task-title {
+        font-size: 15px;
+        font-weight: 760;
+      }
+
+      .task-goal {
+        margin-top: 3px;
+        color: var(--blue);
+        font-size: 12px;
+        font-weight: 720;
+      }
+
+      .task-check {
+        width: 34px;
+        height: 34px;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(52, 199, 89, 0.12);
+        color: var(--green);
+        cursor: pointer;
+        font-weight: 800;
+      }
+
+      .task.done {
+        border-color: rgba(53, 196, 111, 0.28);
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(235, 255, 241, 0.88));
+      }
+
+      .task.done .task-check {
+        background: var(--green);
+        color: #fff;
+      }
+
+      .detail {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        display: none;
+        align-items: flex-end;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.22);
+        padding: 14px;
+      }
+
+      .detail.show {
+        display: flex;
+      }
+
+      .detail-panel {
+        width: min(420px, 100%);
+        max-height: 82vh;
+        overflow-y: auto;
+        padding: 16px;
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.94);
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(20px);
+      }
+
+      .detail-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .close-btn {
+        width: 34px;
+        height: 34px;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(120, 120, 128, 0.16);
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 18px;
+      }
+
+      .detail-list {
+        display: grid;
+        gap: 8px;
+        margin: 12px 0;
+      }
+
+      .detail-item {
+        display: flex;
+        gap: 9px;
+        align-items: flex-start;
+        padding: 10px;
+        border-radius: 16px;
+        background: var(--surface-2, #f2f2f7);
+        color: var(--ink);
+        font-size: 13px;
+      }
+
+      .detail-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .detail-btn {
+        min-height: 46px;
+        border: 0;
+        border-radius: 16px;
+        cursor: pointer;
+        font-weight: 760;
+      }
+
+      .detail-btn.primary {
+        background: var(--blue);
+        color: #fff;
+      }
+
+      .detail-btn.secondary {
+        background: rgba(0, 122, 255, 0.1);
+        color: var(--blue);
+      }
+
+      .reward-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .reward {
+        min-height: 94px;
+        padding: 14px;
+      }
+
+      .reward strong {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--blue);
+        font-size: 24px;
+      }
+
+      .note {
+        padding: 14px;
+        margin-top: 12px;
+      }
+
+      .note textarea {
+        width: 100%;
+        min-height: 78px;
+        margin-top: 8px;
+        resize: none;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.86);
+        color: var(--ink);
+        outline: 0;
+      }
+
+      .toast {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        left: 24px;
+        display: none;
+        min-height: 48px;
+        padding: 13px 15px;
+        border-radius: 18px;
+        background: rgba(29, 29, 31, 0.88);
+        color: #fff;
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+        font-weight: 720;
+        backdrop-filter: blur(18px);
+      }
+
+      .toast.show {
+        display: block;
+        animation: pop 1.5s ease forwards;
+      }
+
+      @keyframes pop {
+        0% {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        14%,
+        82% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="phone">
+      <div class="app">
+        <header class="topbar">
+          <div>
+            <div class="eyebrow">妞妞 · 放学后 16:30-22:00</div>
+            <h1>妞妞的计划小宇宙</h1>
+          </div>
+          <div class="badge">星</div>
+        </header>
+
+        <section class="hero card">
+          <div class="hero-grid">
+            <div class="planet"><div><strong id="dayNumber">01</strong><span id="dateShort">今天</span></div></div>
+            <div>
+              <h2 id="themeTitle">升初中任务站</h2>
+              <p class="muted" id="dateFull">30 天计划 · 从今天开始</p>
+              <p class="muted" id="themeText" style="margin-top: 4px">妞妞今天按模块推进作业和复习，完成一个任务就获得成长值。</p>
+              <div class="chips">
+                <span class="chip" id="energyChip">0 成长值</span>
+                <span class="chip" id="moodChip">小升初模式</span>
+              </div>
+            </div>
+          </div>
+          <div class="subject-strip">
+            <div class="subject">语文</div>
+            <div class="subject">数学</div>
+            <div class="subject">英语</div>
+            <div class="subject">科学</div>
+            <div class="subject">体育</div>
+          </div>
+        </section>
+
+        <div class="controls">
+          <button class="icon-btn" id="prevDay">‹</button>
+          <select class="day-select" id="daySelect"></select>
+          <button class="icon-btn" id="nextDay">›</button>
+        </div>
+        <div class="date-strip" id="dateStrip"></div>
+
+        <section class="progress-card card">
+          <div class="progress-top"><span>今日完成度</span><span id="progressText">0%</span></div>
+          <div class="bar"><span id="progressBar" style="--w: 0%"></span></div>
+          <p class="muted" style="margin-top: 9px" id="coachText">先完成第一关，不用一下子做到完美。</p>
+        </section>
+
+        <div class="section-head"><h2>妞妞今日计划</h2><span class="chip">小六升初中 · 五科作业</span></div>
+        <section class="timeline" id="timeline"></section>
+
+        <div class="section-head"><h2>完成奖励</h2><span class="chip">给妞妞反馈</span></div>
+        <section class="reward-grid">
+          <div class="reward card"><strong id="starReward">+0</strong><h3>成长值</h3><p class="muted">完成任务就会增加，今天满分 60。</p></div>
+          <div class="reward card"><strong id="playReward">0 分钟</strong><h3>自由时间券</h3><p class="muted">完成度越高，第二天可兑换更多自主安排时间。</p></div>
+        </section>
+
+        <section class="note card">
+          <h2>妞妞今天的复盘</h2>
+          <p class="muted">写一句今天最有效的学习方法，或者最想改进的地方。</p>
+          <textarea id="note" placeholder="例如：数学错题先标原因，比一直重做更有用。"></textarea>
+        </section>
+      </div>
+      <div class="toast" id="toast">完成啦</div>
+      <div class="detail" id="taskDetail" aria-hidden="true">
+        <div class="detail-panel">
+          <div class="detail-top">
+            <div>
+              <span class="subject-tag" id="detailSubject">语文</span>
+              <h2 id="detailTitle" style="margin-top: 8px">任务标题</h2>
+              <p class="muted" id="detailTime">16:45-17:15</p>
+            </div>
+            <button class="close-btn" id="closeDetail" aria-label="关闭">×</button>
+          </div>
+          <p class="muted" id="detailDesc">任务说明</p>
+          <div class="section-head" style="margin-top: 14px"><h3>完成步骤</h3><span class="chip" id="detailReward">+5 成长值</span></div>
+          <div class="detail-list" id="detailSteps"></div>
+          <div class="section-head" style="margin-top: 14px"><h3>检查清单</h3><span class="chip">质量优先</span></div>
+          <div class="detail-list" id="detailChecks"></div>
+          <div class="detail-actions">
+            <button class="detail-btn secondary" id="detailEncourage">我需要帮助</button>
+            <button class="detail-btn primary" id="detailComplete">完成任务</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const storeKey = "kids-after-school-planner-v1";
+      const startDate = new Date();
+      startDate.setHours(0, 0, 0, 0);
+      const themes = [
+        ["小升初任务站", "今天目标：作业清零，顺手补一个薄弱点。"],
+        ["五科能量日", "语文、数学、英语、科学、体育都露个面，保持综合节奏。"],
+        ["错题侦探局", "不是多做题，而是找到为什么错。"],
+        ["英语开口日", "今天英语要读出声，让嘴巴也参与记忆。"],
+        ["数学推理局", "遇到难题先写已知条件，再找突破口。"],
+        ["科学观察站", "把科学知识和生活现象连起来。"],
+        ["体能充电日", "运动不是耽误学习，是给大脑充电。"],
+        ["阅读升级日", "今天不只读完，还要说出中心意思。"],
+        ["效率挑战夜", "用计时器完成任务，看看自己真实速度。"],
+        ["初中预备站", "练习更独立地安排顺序、检查质量和复盘。"],
+      ];
+      const chineseTasks = ["语文阅读理解", "作文素材积累", "古诗文背诵", "课内字词巩固", "阅读批注训练", "语文错题订正"];
+      const mathTasks = ["数学计算专项", "应用题拆解", "几何图形复盘", "方程思维练习", "数学错题归因", "压轴题尝试"];
+      const englishTasks = ["英语课文跟读", "单词听写复盘", "语法小题训练", "英语阅读 1 篇", "错词本整理", "口语朗读 10 分钟"];
+      const scienceTasks = ["科学概念梳理", "实验现象复述", "科学错题订正", "生活里的科学观察", "知识点画图总结", "科学选择题训练"];
+      const sportsTasks = ["跳绳训练", "核心力量", "拉伸放松", "慢跑/快走", "坐位体前屈练习", "体能打卡"];
+      const resetTasks = ["自由阅读", "听音乐放松", "画画/手账", "桌游一局", "整理书桌", "安静发呆 10 分钟"];
+      const talkTasks = ["妈妈辩论 5 分钟", "情绪吐槽时间", "家庭小会议", "我来讲道理", "今日压力说明会", "母女停火协议"];
+      const washNames = ["洗漱 + 明日书包", "洗漱 + 校服检查", "洗漱 + 文具补给", "洗漱 + 作业袋确认", "洗漱 + 课表核对", "洗漱 + 早起准备"];
+      const state = { day: 0, done: {}, notes: {}, ...load() };
+      let activeTaskIndex = null;
+
+      const daySelect = document.getElementById("daySelect");
+      for (let i = 0; i < 30; i += 1) {
+        const option = document.createElement("option");
+        const date = dateFor(i);
+        option.value = i;
+        option.textContent = `第 ${i + 1} 天 · ${formatDate(date)} · ${formatWeek(date)}`;
+        daySelect.appendChild(option);
+      }
+      const dateStrip = document.getElementById("dateStrip");
+      for (let i = 0; i < 30; i += 1) {
+        const date = dateFor(i);
+        const button = document.createElement("button");
+        button.className = "date-pill";
+        button.dataset.day = i;
+        button.innerHTML = `<strong>${i + 1}</strong><span>${formatDate(date)}<br>${formatWeek(date)}</span>`;
+        dateStrip.appendChild(button);
+      }
+
+      function dateFor(day) {
+        const date = new Date(startDate);
+        date.setDate(startDate.getDate() + day);
+        return date;
+      }
+
+      function formatDate(date) {
+        return `${date.getMonth() + 1}月${date.getDate()}日`;
+      }
+
+      function formatWeek(date) {
+        return ["周日", "周一", "周二", "周三", "周四", "周五", "周六"][date.getDay()];
+      }
+
+      function load() {
+        try {
+          return JSON.parse(localStorage.getItem(storeKey)) || {};
+        } catch {
+          return {};
+        }
+      }
+
+      function save() {
+        localStorage.setItem(storeKey, JSON.stringify(state));
+      }
+
+      function planFor(day) {
+        const theme = themes[day % themes.length];
+        const offset = day % 6;
+        const debate = talkTasks[offset];
+        const makeTask = (start, end, subject, title, desc, goal, steps, checks) => ({
+          start,
+          end,
+          subject,
+          title,
+          desc,
+          goal,
+          steps,
+          checks,
+        });
+        return {
+          theme,
+          tasks: [
+            makeTask("16:30", "16:40", "准备", "回家重启", "整理书包，把今天作业清单拿出来。", "把学习环境准备好", ["喝水换衣服", "清空书包，把作业摆出来", "按学科排好顺序"], ["桌面只留当前任务", "知道今天总共有几项作业"]),
+            makeTask("16:40", "17:15", "语文", chineseTasks[(day + 1) % chineseTasks.length], "语文模块 35 分钟：作业、阅读、背诵或错题复盘。", "完成一个语文重点任务", ["读题或文章 1 遍", "圈关键词/要求", "完成作答或背诵", "用一句话复述重点"], ["字迹能看清", "没有漏题", "能说出今天语文练了什么"]),
+            makeTask("17:15", "18:05", "数学", mathTasks[(day + 2) % mathTasks.length], "数学模块 50 分钟：过程完整、错因清楚、难题不空着。", "完成数学作业并处理 1 个错因", ["先做会做的题", "难题写已知条件", "错题标原因：计算/审题/方法", "最后检查单位和步骤"], ["过程完整", "错因写出来", "至少订正 1 题"]),
+            makeTask("18:05", "18:30", "体育", sportsTasks[(day + 3) % sportsTasks.length], "体育模块 25 分钟：给大脑换挡，也为初中体能做准备。", "完成体能充电", ["热身 3 分钟", "主训练 17 分钟", "拉伸 5 分钟"], ["出了微汗", "没有边玩手机边运动", "运动后喝水"]),
+            makeTask("18:30", "18:55", "沟通", "晚饭 + 信息同步", "和妈妈同步今天作业量、难点和需要帮助的地方。", "让妈妈知道今天的真实进度", ["说今天作业总量", "说一个最难的点", "说需要妈妈怎么帮"], ["不只说还行", "说清楚事实", "不互相指责"]),
+            makeTask("18:55", "19:35", "英语", englishTasks[(day + 4) % englishTasks.length], "英语模块 40 分钟：读出声、记错词、做输出。", "完成英语输入和输出", ["朗读 8 分钟", "完成作业或听写", "错词写进错词本", "最后再读 1 遍"], ["读出声音", "错词已标记", "知道今天记住了什么"]),
+            makeTask("19:35", "20:10", "科学", scienceTasks[(day + 5) % scienceTasks.length], "科学模块 35 分钟：理解概念，并能用生活例子解释。", "理解一个科学概念", ["看题目或知识点", "画图/列关键词", "用生活例子解释", "完成相关题目"], ["能讲出原理", "图或关键词写了", "错题已订正"]),
+            makeTask("20:10", "20:20", "情绪", debate, debate.includes("停火") ? "先说事实，再说感受，最后说需要。" : "允许表达不满，但不能攻击人。", "把情绪说清楚，不升级冲突", ["说事实", "说感受", "说希望对方怎么做"], ["不骂人", "不摔东西", "最后说一句感谢或拥抱"]),
+            makeTask("20:20", "20:40", "放松", resetTasks[(day + 4) % resetTasks.length], "短休息 20 分钟，到点回来做收尾。", "给大脑恢复能量", ["设定 20 分钟", "只做一个放松项目", "结束后回到计划"], ["不刷短视频", "到点收回", "心情比刚才放松"]),
+            makeTask("20:40", "21:20", "检查", "作业收尾 + 质量检查", "40 分钟检查全科：漏题、名字日期、订正痕迹、明日提交。", "把作业变成可提交状态", ["逐科对照清单", "补漏题和订正", "整理要交的材料"], ["名字日期完整", "作业放进对应文件夹", "明天要交的已集中"]),
+            makeTask("21:20", "21:40", "洗漱", washNames[(day + 5) % washNames.length], "洗漱、整理明天用品，减少早上慌乱。", "完成睡前准备", ["洗脸刷牙", "准备校服/文具", "确认闹钟或早起安排"], ["牙刷了", "书包好了", "明早少一件慌事"]),
+            makeTask("21:40", "22:00", "复盘", "睡前阅读 + 复盘", "读 10 分钟，再总结今天最有效的方法。", "用复盘结束今天", ["阅读 10 分钟", "说一个今天做得好的点", "说一个明天要改进的点"], ["没有拖到 22:00 后", "说出一个方法", "准备睡觉"]),
+          ],
+        };
+      }
+
+      function render() {
+        const plan = planFor(state.day);
+        const currentDate = dateFor(state.day);
+        document.getElementById("dayNumber").textContent = String(state.day + 1).padStart(2, "0");
+        document.getElementById("dateShort").textContent = formatDate(currentDate);
+        document.getElementById("dateFull").textContent = `第 ${state.day + 1}/30 天 · ${formatDate(currentDate)} · ${formatWeek(currentDate)}`;
+        document.getElementById("themeTitle").textContent = plan.theme[0];
+        document.getElementById("themeText").textContent = plan.theme[1];
+        daySelect.value = state.day;
+        document.querySelectorAll(".date-pill").forEach((button) => {
+          const active = Number(button.dataset.day) === state.day;
+          button.classList.toggle("active", active);
+          if (active) button.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        });
+        document.getElementById("note").value = state.notes[state.day] || "";
+        document.getElementById("timeline").innerHTML = plan.tasks
+          .map((task, index) => {
+            const key = `${state.day}-${index}`;
+            const done = Boolean(state.done[key]);
+            return `<article class="task card ${done ? "done" : ""}" data-index="${index}">
+              <div class="time">${task.start}<br>${task.end}</div>
+              <div class="task-main"><span class="subject-tag">${task.subject}</span><div class="task-title">${task.title}</div><div class="task-goal">目标：${task.goal}</div><div class="muted">${task.desc}</div></div>
+              <button class="task-check">${done ? "✓" : "+"}</button>
+            </article>`;
+          })
+          .join("");
+        document.querySelectorAll(".task").forEach((card) => {
+          card.addEventListener("click", () => {
+            openDetail(Number(card.dataset.index));
+          });
+        });
+        updateProgress();
+      }
+
+      function openDetail(index) {
+        const task = planFor(state.day).tasks[index];
+        const key = `${state.day}-${index}`;
+        activeTaskIndex = index;
+        document.getElementById("detailSubject").textContent = task.subject;
+        document.getElementById("detailTitle").textContent = task.title;
+        document.getElementById("detailTime").textContent = `${task.start} - ${task.end} · 目标：${task.goal}`;
+        document.getElementById("detailDesc").textContent = task.desc;
+        document.getElementById("detailSteps").innerHTML = task.steps.map((item, i) => `<div class="detail-item"><strong>${i + 1}</strong><span>${item}</span></div>`).join("");
+        document.getElementById("detailChecks").innerHTML = task.checks.map((item) => `<div class="detail-item"><strong>✓</strong><span>${item}</span></div>`).join("");
+        document.getElementById("detailComplete").textContent = state.done[key] ? "取消完成" : "完成任务";
+        document.getElementById("taskDetail").classList.add("show");
+        document.getElementById("taskDetail").setAttribute("aria-hidden", "false");
+      }
+
+      function closeDetail() {
+        document.getElementById("taskDetail").classList.remove("show");
+        document.getElementById("taskDetail").setAttribute("aria-hidden", "true");
+      }
+
+      function toggleActiveTask() {
+        if (activeTaskIndex === null) return;
+        const key = `${state.day}-${activeTaskIndex}`;
+        state.done[key] = !state.done[key];
+        const done = state.done[key];
+        save();
+        closeDetail();
+        render();
+        toast(done ? "完成一个任务模块，成长值 +5" : "已取消这个任务模块");
+      }
+
+      function updateProgress() {
+        const total = planFor(state.day).tasks.length;
+        const done = Array.from({ length: total }, (_, index) => Boolean(state.done[`${state.day}-${index}`])).filter(Boolean).length;
+        const percent = Math.round((done / total) * 100);
+        document.getElementById("progressText").textContent = `${percent}%`;
+        document.getElementById("progressBar").style.setProperty("--w", `${percent}%`);
+        document.getElementById("energyChip").textContent = `${done * 5} 成长值`;
+        document.getElementById("starReward").textContent = `+${done * 5}`;
+        document.getElementById("playReward").textContent = `${Math.floor(percent / 10) * 2} 分钟`;
+        document.getElementById("coachText").textContent =
+          percent >= 90 ? "妞妞今天完成度很高，最后做一个简单复盘就收工。" : percent >= 60 ? "妞妞已经过半，后面重点是稳住质量。" : "妞妞先完成第一个任务模块，不用一开始就追求完美。";
+      }
+
+      function changeDay(next) {
+        state.day = (next + 30) % 30;
+        save();
+        render();
+      }
+
+      function toast(text) {
+        const box = document.getElementById("toast");
+        box.textContent = text;
+        box.classList.remove("show");
+        void box.offsetWidth;
+        box.classList.add("show");
+      }
+
+      document.getElementById("prevDay").addEventListener("click", () => changeDay(state.day - 1));
+      document.getElementById("nextDay").addEventListener("click", () => changeDay(state.day + 1));
+      daySelect.addEventListener("change", (event) => changeDay(Number(event.target.value)));
+      document.querySelectorAll(".date-pill").forEach((button) => {
+        button.addEventListener("click", () => changeDay(Number(button.dataset.day)));
+      });
+      document.getElementById("closeDetail").addEventListener("click", closeDetail);
+      document.getElementById("taskDetail").addEventListener("click", (event) => {
+        if (event.target.id === "taskDetail") closeDetail();
+      });
+      document.getElementById("detailComplete").addEventListener("click", toggleActiveTask);
+      document.getElementById("detailEncourage").addEventListener("click", () => {
+        toast("可以请妈妈只提示第一步，不直接给答案");
+      });
+      document.getElementById("note").addEventListener("input", (event) => {
+        state.notes[state.day] = event.target.value;
+        save();
+      });
+
+      render();
+    </script>
+  </body>
+</html>
